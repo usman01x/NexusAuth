@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Login | NexusAuth</title>
+
+  <!-- Google Fonts: Poppins & Inter -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Poppins:wght@500;600;700&display=swap" rel="stylesheet">
+
+  <!-- Bootstrap 5 CSS -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+
+  <!-- Bootstrap Icons -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
+
+  <!-- Custom Stylesheet -->
+  <link rel="stylesheet" href="../css/style.css">
+</head>
+<body>
+  <!-- Animated Futuristic Background Layer -->
+  <div class="neon-scene" aria-hidden="true">
+    <div class="neon-grid"></div>
+    <div class="orb orb-1"></div>
+    <div class="orb orb-2"></div>
+    <div class="orb orb-3"></div>
+    <div class="floating-shape shape-ring"></div>
+    <div class="floating-shape shape-diamond"></div>
+    <div class="floating-shape shape-square"></div>
+    <div class="particles-container" id="particlesContainer"></div>
+  </div>
+
+  <!-- Main Page Content -->
+  <div class="page-shell">
+    <!-- Top Navbar -->
+    <nav class="navbar neon-navbar py-3">
+      <div class="container">
+        <a href="../index.html" class="brand-logo" data-transition>
+          <span class="brand-icon-box">
+            <i class="bi bi-shield-lock-fill"></i>
+          </span>
+          <span>Nexus<span class="brand-text-accent">Auth</span></span>
+        </a>
+
+        <a href="../index.html" class="btn btn-neon-outline btn-sm px-3 py-2" data-transition>
+          <i class="bi bi-house-door-fill"></i>
+          <span>Home</span>
+        </a>
+      </div>
+    </nav>
+
+    <!-- Login Card Container -->
+    <main class="flex-grow-1 d-flex align-items-center py-4 py-md-5">
+      <div class="container">
+        <div class="row justify-content-center">
+          <div class="col-12 col-sm-10 col-md-7 col-lg-5 col-xl-4">
+            <div class="glass-card p-4 p-md-5">
+              <!-- Card Header -->
+              <div class="text-center mb-4">
+                <div class="brand-icon-box mx-auto mb-3">
+                  <i class="bi bi-box-arrow-in-right"></i>
+                </div>
+                <h1 class="h3 fw-bold mb-1">Welcome Back</h1>
+                <p class="small text-soft-muted mb-0">
+                  Sign in to access your NexusAuth dashboard
+                </p>
+              </div>
+
+              <!-- Temporary Lockout Countdown Banner (Hidden unless locked) -->
+              <div class="lock-banner mb-4 d-none" id="lockBanner" role="alert">
+                <div class="d-flex align-items-center justify-content-between gap-2">
+                  <div class="d-flex align-items-center gap-2">
+                    <i class="bi bi-lock-fill text-danger fs-5"></i>
+                    <div>
+                      <div class="small fw-semibold text-white">Account Temporarily Locked</div>
+                      <div class="small text-soft-muted">Please wait for cooldown</div>
+                    </div>
+                  </div>
+                  <span class="lock-timer-badge" id="lockCountdown">60s</span>
+                </div>
+                <div class="lock-progress-track">
+                  <div class="lock-progress-fill" id="lockProgressBar"></div>
+                </div>
+              </div>
+
+              <!-- Login Form -->
+              <form id="loginForm" class="needs-validation" novalidate>
+                <!-- Email Address -->
+                <div class="mb-3">
+                  <label for="loginEmail" class="form-label form-label-neon">Email Address</label>
+                  <div class="input-group-neon">
+                    <i class="bi bi-envelope-fill input-icon-left"></i>
+                    <input
+                      type="email"
+                      class="form-control neon-input"
+                      id="loginEmail"
+                      name="loginEmail"
+                      placeholder="you@example.com"
+                      autocomplete="email"
+                      required
+                    >
+                  </div>
+                  <div class="field-feedback" id="loginEmailFeedback"></div>
+                </div>
+
+                <!-- Password -->
+                <div class="mb-4">
+                  <label for="loginPassword" class="form-label form-label-neon">Password</label>
+                  <div class="input-group-neon">
+                    <i class="bi bi-lock-fill input-icon-left"></i>
+                    <input
+                      type="password"
+                      class="form-control neon-input has-toggle"
+                      id="loginPassword"
+                      name="loginPassword"
+                      placeholder="Enter your password"
+                      autocomplete="current-password"
+                      required
+                    >
+                    <button
+                      type="button"
+                      class="password-toggle-btn"
+                      data-toggle-password="loginPassword"
+                      aria-label="Toggle password visibility"
+                    >
+                      <i class="bi bi-eye-fill"></i>
+                    </button>
+                  </div>
+                  <div class="field-feedback" id="loginPasswordFeedback"></div>
+                </div>
+
+                <!-- Login Button -->
+                <div class="d-grid mb-3">
+                  <button type="submit" class="btn btn-neon py-3" id="loginBtn">
+                    <i class="bi bi-box-arrow-in-right"></i>
+                    <span>Login</span>
+                  </button>
+                </div>
+
+                <!-- Link to Signup -->
+                <p class="text-center small text-soft-muted mb-0">
+                  Don't have an account?
+                  <a href="signup.html" class="neon-link ms-1" data-transition>Create Account</a>
+                </p>
+              </form>
+            </div>
+          </div>
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <!-- Bootstrap 5 JS Bundle -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <!-- SweetAlert2 -->
+  <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+  <!-- Shared & Page Scripts -->
+  <script src="../js/script.js"></script>
+  <script src="../js/login.js"></script>
+</body>
+</html>
